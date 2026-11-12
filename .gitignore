@@ -2,4 +2,3 @@
 *.gz
 *.zip
 .env
-.netrc
