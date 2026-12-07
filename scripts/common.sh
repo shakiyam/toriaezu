@@ -67,11 +67,11 @@ should_update_package_index() {
   if [[ ! -f "$timestamp_file" ]]; then
     return 0
   fi
-  if [[ -d "$sources_dir" ]] && find "$sources_dir" -newer "$timestamp_file" -print -quit 2>/dev/null | grep -q .; then
+  if [[ -d "$sources_dir" ]] && [[ -n "$(find "$sources_dir" -newer "$timestamp_file" -print -quit 2>/dev/null)" ]]; then
     echo_info "Repository configuration changed"
     return 0
   fi
-  if [[ -d "$keyrings_dir" ]] && find "$keyrings_dir" -newer "$timestamp_file" -print -quit 2>/dev/null | grep -q .; then
+  if [[ -d "$keyrings_dir" ]] && [[ -n "$(find "$keyrings_dir" -newer "$timestamp_file" -print -quit 2>/dev/null)" ]]; then
     echo_info "GPG keyrings updated"
     return 0
   fi

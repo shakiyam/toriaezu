@@ -49,7 +49,7 @@ sudo systemctl start dev-zram0.swap
 sudo sysctl -p /etc/sysctl.d/99-zram.conf
 
 echo_info 'Verify zram swap'
-if swapon --show=NAME --noheadings | grep -qx /dev/zram0; then
+if grep -qx /dev/zram0 < <(swapon --show=NAME --noheadings); then
   echo_success 'Verification passed: /dev/zram0 is used as swap'
 else
   die 'Error: /dev/zram0 is not used as swap'

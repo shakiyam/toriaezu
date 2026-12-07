@@ -55,7 +55,7 @@ add_version docker-compose "Docker Compose" 1 "(command -v docker-compose &>/dev
 add_version dtools "Docker Tools" 1 "command -v dcls &>/dev/null && command -v dclogs &>/dev/null && echo 'dcls, dclogs installed'"
 add_version dockerfmt "dockerfmt" 1 "dockerfmt version"
 add_version dockviz "dockviz" 1 "dockviz -v"
-add_version enhancd "enhancd" 1 "command -v fish &>/dev/null && fish -c 'fisher list' | grep -q enhancd && echo 'installed'"
+add_version enhancd "enhancd" 1 "command -v fish &>/dev/null && fish -c 'contains babarot/enhancd (fisher list)' && echo 'installed'"
 add_version eza "eza" 2 "eza --version"
 add_version fd "fd" 1 "fd --version"
 add_version fisher "Fisher" 1 "fish -c 'functions -q fisher' &>/dev/null && fish -c 'fisher -v'"
