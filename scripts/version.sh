@@ -42,6 +42,7 @@ get_versions() {
   done
 }
 
+# Ordered by display name, ignoring case, because make list shows them in this order
 add_version actionlint "actionlint" 1 "actionlint --version"
 add_version atuin "atuin" 1 "atuin --version"
 add_version bat "bat" 1 "bat --version"
@@ -58,8 +59,8 @@ add_version dockviz "dockviz" 1 "dockviz -v"
 add_version enhancd "enhancd" 1 "command -v fish &>/dev/null && fish -c 'contains babarot/enhancd (fisher list)' && echo 'installed'"
 add_version eza "eza" 2 "eza --version"
 add_version fd "fd" 1 "fd --version"
-add_version fisher "Fisher" 1 "fish -c 'functions -q fisher' &>/dev/null && fish -c 'fisher -v'"
 add_version fish "fish" 1 "fish --version"
+add_version fisher "Fisher" 1 "fish -c 'functions -q fisher' &>/dev/null && fish -c 'fisher -v'"
 add_version fzf "fzf" 1 "fzf --version"
 add_version git "Git" 1 "git --version"
 add_version gh "GitHub CLI" 1 "gh --version"
