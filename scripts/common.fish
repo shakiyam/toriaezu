@@ -17,28 +17,3 @@ function die
     echo_error "$message"
     exit $exit_code
 end
-
-function check_dependency
-    if test (count $argv) -eq 0
-        die "Error: No command specified for check_dependency"
-    end
-
-    set command $argv[1]
-    if command -v $command &>/dev/null; or functions -q $command
-        return 0
-    end
-    die "Error: Command not found: $command"
-end
-
-function verify_installation
-    if test (count $argv) -eq 0
-        die "Error: No command specified for verify_installation"
-    end
-
-    set command $argv[1]
-    if command -v $command &>/dev/null; or functions -q $command
-        echo_success "Verification passed: $command is installed and accessible"
-    else
-        die "Error: Command $command not found in PATH"
-    end
-end
