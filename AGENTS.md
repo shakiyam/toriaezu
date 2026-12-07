@@ -95,6 +95,7 @@ This is the **toriaezu** project - an environment setup tool that automates the 
 ## Decisions
 
 - **Tool groups**: `base` is the minimum for every machine; `dev` excludes Docker because some development machines run without containers; `container` holds only tools for operating servers. Tools used rarely, needed only as dependencies, or wanted only on some machines stay in no group
+- **VNC server**: `scripts/install_vnc.sh` has no make target and no entry in `scripts/version.sh`, because it has not been tested on the supported OS versions; run it directly
 - **Makefile target order**: User-facing targets follow the `make help` reading order (groups, then `list`/`help`/`help-dev`, then `install_*` alphabetically) instead of putting `help` first; developer targets are grouped by category, each aggregate before its parts
 - **Test scope**: `make test` checks installation on each OS; tests of utility scripts (`make test-<utility>`) check their logic and run separately
 - **Test architectures**: The development host is arm64, so `make test` covers arm64 locally and CI covers x86_64; emulating x86_64 locally is too slow and breaks setuid `sudo`.
