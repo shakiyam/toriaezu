@@ -6,8 +6,6 @@ set -eEu -o pipefail
 
 OS_ID=$(get_os_id)
 readonly OS_ID
-OS_VERSION=$(get_os_version)
-readonly OS_VERSION
 
 echo_info 'Install bat'
 if ! command -v mise &>/dev/null; then
@@ -15,8 +13,8 @@ if ! command -v mise &>/dev/null; then
 fi
 
 eval "$(mise activate bash)"
-if [[ "$OS_ID" == "ol" && "${OS_VERSION%%.*}" == "8" ]]; then
-  echo_info 'Using musl static binary for GLIBC compatibility on Oracle Linux 8'
+if [[ "$OS_ID" == "ol" ]]; then
+  echo_info 'Using musl static binary for GLIBC compatibility on Oracle Linux'
   mise unuse --global bat
   mise use --global "github:sharkdp/bat[asset_pattern=bat-v*-$(uname -m)-unknown-linux-musl.tar.gz]@latest"
 else
