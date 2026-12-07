@@ -117,14 +117,14 @@ install_eza: install_mise ## Install eza
 install_fd: install_mise ## Install fd
 	@./scripts/install_fd.sh
 
-install_fzf: ## Install fzf
-	@./scripts/install_fzf.sh
-
 install_fish: ## Install fish shell
 	@./scripts/install_fish.sh
 
 install_fisher: install_fish ## Install Fisher
 	@./scripts/install_fisher.fish
+
+install_fzf: ## Install fzf
+	@./scripts/install_fzf.sh
 
 install_gh: install_mise ## Install GitHub CLI
 	@./scripts/install_gh.sh
