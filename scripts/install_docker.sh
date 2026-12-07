@@ -100,7 +100,7 @@ fi
 echo_info 'Verify Docker installation'
 case $OS_ID in
   ol)
-    verify_installation podman
+    verify_installation docker
     if ! is_container; then
       NETWORK_BACKEND=$(sudo -u "$LOGNAME" XDG_RUNTIME_DIR=/run/user/"$(id -u "$LOGNAME")" podman info --format '{{.Host.NetworkBackend}}')
       readonly NETWORK_BACKEND

@@ -6,6 +6,8 @@ PROMPT_COMMAND="${PROMPT_COMMAND:-}"
 
 # shellcheck disable=SC1091
 . "$(dirname "${BASH_SOURCE[0]}")/colored_echo.sh"
+# shellcheck disable=SC1091
+. "$(dirname "${BASH_SOURCE[0]}")/version.sh"
 
 die() {
   if [[ $# -eq 0 ]]; then
@@ -149,16 +151,17 @@ install_package() {
   esac
 }
 
-# Checks only that the command is on PATH; make test checks that each tool starts by running list.sh
+# Runs the version command of the install target in version.sh, showing its errors if it fails
 verify_installation() {
   if [[ $# -eq 0 ]]; then
-    die "Error: No command specified for verify_installation"
+    die "Error: No install target specified for verify_installation"
   fi
 
-  local -r command="$1"
-  if command -v "$command" &>/dev/null; then
-    echo_success "Verification passed: $command is installed and accessible"
+  local -r key="$1"
+  local line
+  if line=$(get_version "$key"); then
+    echo_success "Verification passed: $key runs ($line)"
   else
-    die "Error: Command $command not found in PATH"
+    die "Error: Verification failed: $key"
   fi
 }

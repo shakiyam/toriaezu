@@ -56,6 +56,7 @@ This is the **toriaezu** project - an environment setup tool that automates the 
 3. **Version Management**: Many development tools use mise for consistent version management across environments
 4. **Cross-Platform Support**: Scripts detect OS and use appropriate package manager (dnf for Oracle Linux, apt for Ubuntu) for system tools
 5. **Tool Groups**: `BASE_TARGETS`, `DEV_TARGETS`, and `CONTAINER_TARGETS` in Makefile list the install targets of each group explicitly; tools in no group are installed individually
+6. **Version Commands**: `scripts/version.sh` lists the version command of each install target; `verify_installation` runs it so that an installer fails when its tool does not start, and `make list` shows its output
 
 ### Installation Flow
 

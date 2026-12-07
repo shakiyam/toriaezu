@@ -17,6 +17,4 @@ mise use --global claude-code@latest
 eval "$(mise activate bash)"
 
 echo_info 'Verify Claude Code installation'
-verify_installation bwrap
-verify_installation socat
-verify_installation claude
+verify_installation claude-code

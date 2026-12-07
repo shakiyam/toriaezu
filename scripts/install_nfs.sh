@@ -22,6 +22,9 @@ case $OS_ID in
     ;;
 esac
 
+echo_info 'Verify NFS client installation'
+verify_installation nfs
+
 if [[ -n "${NFS_MOUNT_POINT:-}" && -n "${NFS_REMOTETARGET:-}" ]]; then
   echo_info 'Mount by nfs'
   sudo mkdir -p "${NFS_MOUNT_POINT}"

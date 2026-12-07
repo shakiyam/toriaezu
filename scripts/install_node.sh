@@ -29,4 +29,3 @@ eval "$(mise activate bash)"
 
 echo_info 'Verify Node.js installation'
 verify_installation node
-verify_installation npm

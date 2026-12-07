@@ -45,15 +45,4 @@ case $OS_ID in
 esac
 
 echo_info 'Verify Docker Compose installation'
-case $OS_ID in
-  ol)
-    verify_installation docker-compose
-    ;;
-  ubuntu)
-    if docker compose version &>/dev/null; then
-      echo_success "Verification passed: docker compose is installed and accessible"
-    else
-      die "Error: docker compose not found or not working"
-    fi
-    ;;
-esac
+verify_installation docker-compose
