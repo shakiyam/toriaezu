@@ -66,7 +66,6 @@ Run `make help` to list all targets.
 ### Others
 
 * [csvq](https://github.com/mithrandie/csvq)
-* [dive](https://github.com/wagoodman/dive)
 * [dockviz](https://github.com/justone/dockviz)
 * Go Programming Language
 * history-cleanup
