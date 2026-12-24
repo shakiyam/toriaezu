@@ -43,7 +43,7 @@ get_versions() {
 }
 
 # Ordered by display name, ignoring case, because make list shows them in this order
-add_version actionlint "actionlint" 1 "actionlint --version"
+add_version arbitre "arbitre" 1 "arbitre --version"
 add_version atuin "atuin" 1 "atuin --version"
 add_version bat "bat" 1 "bat --version"
 add_version chezmoi "chezmoi" 1 "chezmoi --version"

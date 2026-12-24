@@ -4,14 +4,14 @@ set -eEu -o pipefail
 # shellcheck disable=SC1091
 . "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
-echo_info 'Install actionlint'
+echo_info 'Install arbitre'
 if ! command -v mise &>/dev/null; then
   die "Error: Command not found: mise. Run 'make install_mise'."
 fi
 
 eval "$(mise activate bash)"
-mise use --global actionlint@latest
+mise use --global arbitre@latest
 eval "$(mise activate bash)"
 
-echo_info 'Verify actionlint installation'
-verify_installation actionlint
+echo_info 'Verify arbitre installation'
+verify_installation arbitre

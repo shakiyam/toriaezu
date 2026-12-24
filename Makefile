@@ -36,7 +36,7 @@ base: $(BASE_TARGETS) ## Install base tools
 	@:
 
 DEV_TARGETS := \
-	install_actionlint \
+	install_arbitre \
 	install_claude-code \
 	install_dockerfmt \
 	install_hadolint \
@@ -69,8 +69,8 @@ help: ## Print this help
 help-dev: ## Print developer help
 	@./scripts/help-dev.sh $(MAKEFILE_LIST)
 
-install_actionlint: install_mise ## Install actionlint
-	@./scripts/install_actionlint.sh
+install_arbitre: install_mise ## Install arbitre
+	@./scripts/install_arbitre.sh
 
 install_atuin: install_mise ## Install atuin
 	@./scripts/install_atuin.sh

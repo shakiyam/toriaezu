@@ -42,7 +42,7 @@ Run `make help` to list all targets.
 
 ### Development (`dev`)
 
-* [actionlint](https://github.com/rhysd/actionlint)
+* [arbitre](https://github.com/jdx/arbitre)
 * [Claude Code](https://claude.ai/code)
 * [dockerfmt](https://github.com/reteps/dockerfmt)
 * [hadolint](https://github.com/hadolint/hadolint)
