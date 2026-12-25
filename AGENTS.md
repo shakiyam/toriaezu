@@ -8,6 +8,8 @@ This is the **toriaezu** project - an environment setup tool that automates the 
 
 Run `make help` to list the user-facing targets, and `make help-dev` to list the development targets. `make all`, which neither lists, installs all available tools.
 
+To verify a change before committing, run `make lint` and `make test`, not `make all`, which would install every tool on the host.
+
 ## Architecture
 
 ### Directory Structure
