@@ -1,7 +1,5 @@
 # AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## Overview
 
 This is the **toriaezu** project - an environment setup tool that automates the installation of various development tools and utilities on Oracle Linux 8/9 and Ubuntu 24.04/26.04 LTS.
@@ -19,24 +17,7 @@ This is the **toriaezu** project - an environment setup tool that automates the 
 
 ### Development Commands
 
-*Note: Use `make help-dev` to see all development targets*
-
-- `make help-dev` - Show all development targets (also shown in `make help`)
-- `make lint` - Run all linting tasks
-- `make shellcheck` - Lint shell scripts
-- `make shfmt` - Lint shell script formatting
-- `make fishlint` - Lint Fish scripts
-- `make hadolint` - Lint Dockerfile
-- `make test` - Run installation tests in all containers
-- `make test-history-cleanup` - Run history-cleanup tests with isolated histories
-- `make test-oraclelinux8` - Run installation tests in Oracle Linux 8 container
-- `make test-oraclelinux9` - Run installation tests in Oracle Linux 9 container
-- `make test-ubuntu24` - Run installation tests in Ubuntu 24.04 container
-- `make test-ubuntu26` - Run installation tests in Ubuntu 26.04 container
-- `make shell-oraclelinux8` - Open a shell in Oracle Linux 8 test container
-- `make shell-oraclelinux9` - Open a shell in Oracle Linux 9 test container
-- `make shell-ubuntu24` - Open a shell in Ubuntu 24.04 test container
-- `make shell-ubuntu26` - Open a shell in Ubuntu 26.04 test container
+Run `make help-dev` to list the development targets.
 
 ## Architecture
 
@@ -51,12 +32,9 @@ This is the **toriaezu** project - an environment setup tool that automates the 
 
 ### Key Design Patterns
 
-1. **Modular Installation**: Each tool has its own `install_*.sh` script in the `scripts/` directory
-2. **Dependency Management**: Makefile handles inter-tool dependencies (e.g., dockviz requires Docker and Go, most tools require mise)
-3. **Version Management**: Many development tools use mise for consistent version management across environments
-4. **Cross-Platform Support**: Scripts detect OS and use appropriate package manager (dnf for Oracle Linux, apt for Ubuntu) for system tools
-5. **Tool Groups**: `BASE_TARGETS`, `DEV_TARGETS`, and `CONTAINER_TARGETS` in Makefile list the install targets of each group explicitly; tools in no group are installed individually
-6. **Version Commands**: `scripts/version.sh` lists the version command of each install target; `verify_installation` runs it so that an installer fails when its tool does not start, and `make list` shows its output
+- **Tool Groups**: `BASE_TARGETS`, `DEV_TARGETS`, and `CONTAINER_TARGETS` in Makefile list the install targets of each group explicitly; tools in no group are installed individually
+- **Version Commands**: `scripts/version.sh` lists the version command of each install target; `verify_installation` runs it so that an installer fails when its tool does not start, and `make list` shows its output
+- **Idempotency**: Every `install_*` script must be safe to re-run
 
 ### Installation Flow
 
@@ -72,15 +50,6 @@ This is the **toriaezu** project - an environment setup tool that automates the 
    - Activates mise environment when needed
    - Verifies installation success
 
-### Code Standards
-
-- Shell scripts follow strict bash practices with error handling
-- Bash scripts (.sh) use 2-space indentation
-- Fish scripts (.fish) use 4-space indentation
-- Makefile uses tabs for indentation
-- ShellCheck directives used where needed
-- Scripts are designed to be idempotent
-
 ### Makefile Comment Markers
 
 - `##` - User-facing targets (shown in `make help`)
@@ -88,7 +57,7 @@ This is the **toriaezu** project - an environment setup tool that automates the 
 
 ### Adding a Supported OS Version
 
-- Add the version to the OS lists in README.md and the Overview above, and add its test container (`docker-compose.yml`, the `test-*`/`shell-*` targets in Makefile and this file, and the matrix in `.github/workflows/ci.yml`)
+- Add the version to the OS lists in README.md and the Overview above, and add its test container (`docker-compose.yml`, the `test-*`/`shell-*` targets in Makefile, and the matrix in `.github/workflows/ci.yml`)
 - Review per-version branches (`git grep -n OS_VERSION`); branches that list versions explicitly die on unknown versions
 - `make test` does not reach code that runs only outside containers (guarded by `is_container` in `scripts/common.sh`, e.g. service setup and ARM64 multi-arch emulation in `install_docker.sh`); verify those paths on a real host, including aarch64
 
