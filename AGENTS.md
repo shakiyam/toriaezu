@@ -6,18 +6,7 @@ This is the **toriaezu** project - an environment setup tool that automates the 
 
 ## Key Commands
 
-### Build and Installation Commands
-
-- `make help` - Show all available targets and their descriptions
-- `make toriaezu` - Install default tools (same as `make base`)
-- `make base` / `make dev` / `make container` - Install a tool group (base, development, or container tools)
-- `make all` - Install ALL available tools
-- `make install_<tool>` - Install a specific tool (e.g., `make install_docker`)
-- `make list` - List all available tools
-
-### Development Commands
-
-Run `make help-dev` to list the development targets.
+Run `make help` to list the user-facing targets, and `make help-dev` to list the development targets. `make all`, which neither lists, installs all available tools.
 
 ## Architecture
 
